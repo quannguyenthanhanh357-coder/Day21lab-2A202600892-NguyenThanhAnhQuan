@@ -1,0 +1,12 @@
+# Requirements for Lab 21 - LoRA Fine-tuning
+numpy>=1.26.4
+pandas>=2.0.0
+matplotlib>=3.8.0
+torch>=2.1.0
+transformers>=4.46.0
+trl>=0.12.0,<0.16.0
+peft>=0.12.0
+bitsandbytes>=0.43.0
+datasets>=2.20.0
+accelerate>=0.30.0
+unsloth[colab-new] @ git+https://github.com/unslothai/unsloth.git

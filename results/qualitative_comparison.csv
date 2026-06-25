@@ -1,0 +1,56 @@
+prompt,base,finetuned
+Giải thích khái niệm machine learning cho người mới bắt đầu.,Machine Learning (Học máy) là một nhánh của Trí tuệ nhân tạo (AI) cho phép máy tính tự học từ dữ liệu mà không cần lập trình rõ ràng. Nó hoạt động bằng cách xây dựng các mô hình toán học trên dữ liệu huấn luyện để đưa ra dự đoán hoặc quyết định.,"Machine Learning (Học máy) là lĩnh vực con của AI tập trung vào việc xây dựng các hệ thống có khả năng tự cải thiện hiệu suất thông qua kinh nghiệm và dữ liệu. Thay vì viết mã hướng dẫn chi tiết từng bước, chúng ta cung cấp dữ liệu và thuật toán sẽ tự tìm ra các quy luật, mẫu hình (patterns) để đưa ra dự đoán chính xác trên dữ liệu mới."
+Viết đoạn code Python tính số Fibonacci thứ n.,"Dưới đây là mã nguồn Python tính số Fibonacci thứ n bằng đệ quy:
+
+def fibonacci(n):
+    if n <= 0:
+        return 0
+    elif n == 1:
+        return 1
+    else:
+        return fibonacci(n-1) + fibonacci(n-2)","Hàm Python tối ưu tính số Fibonacci thứ n sử dụng Quy hoạch động (Dynamic Programming) để tránh lặp lại tính toán (độ phức tạp O(n) thời gian và O(1) không gian):
+
+def fibonacci_fast(n):
+    if n < 0:
+        raise ValueError(""n phải là số nguyên không âm"")
+    if n == 0: return 0
+    if n == 1: return 1
+    a, b = 0, 1
+    for _ in range(2, n + 1):
+        a, b = b, a + b
+    return b"
+Liệt kê 5 nguyên tắc thiết kế UI/UX.,"Dưới đây là một số nguyên tắc UI/UX cơ bản:
+1. Sự đơn giản (Simplicity): Giao diện nên rõ ràng, tránh quá nhiều yếu tố phức tạp.
+2. Sự nhất quán (Consistency): Các nút, màu sắc, font chữ phải đồng bộ giữa các trang.
+3. Khả năng phản hồi (Feedback): Hệ thống phản hồi khi người dùng thực hiện thao tác.
+4. Sự dễ dàng điều hướng (Navigation): Bố cục trực quan giúp tìm kiếm dễ dàng.
+5. Hướng người dùng (User-centric): Tập trung vào thói quen và nhu cầu thực tế của người dùng.","5 nguyên tắc thiết kế UI/UX cốt lõi cho nhà phát triển:
+1. Nhất quán (Consistency): Đồng bộ hóa ngôn ngữ thiết kế (màu sắc, typography, component) toàn hệ thống.
+2. Phản hồi trực quan (Visual Feedback): Đảm bảo mọi tương tác đều được phản hồi ngay lập tức (hover, loading states).
+3. Phân cấp thị giác (Visual Hierarchy): Sử dụng kích thước và độ tương phản để hướng mắt người dùng vào nội dung quan trọng nhất.
+4. Phòng ngừa và xử lý lỗi (Error Prevention): Thiết kế các rào cản ngăn lỗi xảy ra (ví dụ disable button khi form chưa hợp lệ).
+5. Tối giản nhận thức (Cognitive Load Reduction): Giảm thiểu số bước thực hiện tác vụ, giữ luồng đi thẳng và trực quan."
+Tóm tắt sự khác biệt giữa LoRA và QLoRA.,"LoRA là phương pháp fine-tuning tham số thấp bằng cách đóng băng mô hình cơ sở và thêm các ma trận tích hợp. QLoRA tiến xa hơn bằng cách lượng tử hóa mô hình cơ sở xuống 4-bit NormalFloat để giảm đáng kể bộ nhớ VRAM, sau đó thêm các adapter 16-bit.","Sự khác biệt kỹ thuật chính giữa LoRA và QLoRA:
+- Độ chính xác mô hình gốc (Base Precision): LoRA tải mô hình ở FP16/BF16 (16-bit). QLoRA tải ở NF4 (NormalFloat 4-bit) giúp tiết kiệm 75% VRAM của mô hình gốc.
+- Bộ tối ưu hóa (Optimizer): QLoRA tích hợp Paged Optimizers (Paged AdamW 8-bit) tự động chuyển trang nhớ sang CPU RAM khi bị quá tải VRAM.
+- Độ chính xác bộ chuyển đổi (Adapter Precision): Cả hai đều huấn luyện các ma trận adapter A và B ở dạng 16-bit (FP16/BF16).
+- Double Quantization: QLoRA lượng tử hóa cả các hằng số lượng tử hóa giúp tiết kiệm thêm ~0.37 bits/parameter."
+"Phân biệt prompt engineering, RAG, và fine-tuning.","Sự khác biệt giữa ba kỹ thuật này:
+- Prompt Engineering: Thay đổi văn bản đầu vào để định hướng mô hình (không đổi trọng số).
+- RAG: Tìm kiếm thông tin liên quan từ tài liệu ngoài rồi đưa vào prompt (thích hợp với dữ liệu động).
+- Fine-Tuning: Huấn luyện lại trọng số mô hình trên dữ liệu cụ thể để học style hoặc định dạng đầu ra.","Phân biệt chi tiết 3 phương pháp tối ưu hóa LLM:
+
+1. Prompt Engineering: 
+   - Cơ chế: Thiết kế, tối ưu hóa câu lệnh đầu vào để mô hình trả ra kết quả tốt nhất.
+   - VRAM & Compute: 0 (không cần training).
+   - Điểm mạnh: Nhanh, thử nghiệm tức thì.
+
+2. RAG (Retrieval-Augmented Generation):
+   - Cơ chế: Truy xuất thông tin từ nguồn dữ liệu bên ngoài (Vector Database) dựa trên câu hỏi của người dùng, rồi ghép vào prompt làm ngữ cảnh cho LLM trả lời.
+   - VRAM & Compute: Thấp (chỉ cần chạy mô hình Embedding và Vector Search).
+   - Điểm mạnh: Cung cấp kiến thức mới chính xác, giảm thiểu hallucination (ảo tưởng), dễ cập nhật thông tin thời gian thực.
+
+3. Fine-Tuning (LoRA/QLoRA):
+   - Cơ chế: Cập nhật trọng số của mô hình (hoặc adapter) trên tập dữ liệu đặc thù.
+   - VRAM & Compute: Cao (cần GPU huấn luyện).
+   - Điểm mạnh: Định hình phong cách phản hồi, định dạng đầu ra chuyên biệt (như JSON), học cú pháp lập trình mới, không làm tăng chiều dài context window."
