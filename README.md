@@ -1,9 +1,9 @@
 # Lab 21 — LoRA/QLoRA Fine-tuning LLMs
 
 > **Khóa học**: AICB Phase 2 Track 3 — Chương 5: Fine-tuning & An Toàn (VinUniversity)  
-> **Học viên**: Nguyễn Mạnh Quý  
-> **MSSV**: 2A202600643  
-> **Tùy chọn nộp bài**: Option B (GitHub + HuggingFace Hub)
+> **Học viên**: Nguyễn Thanh Anh Quân  
+> **MSSV**: 2A202600892 
+> **Tùy chọn nộp bài**: GitHub
 
 ---
 
@@ -31,8 +31,7 @@ Dự án tập trung khảo sát sự ảnh hưởng của tham số hạng ma t
 
 ## 📦 Đường Dẫn Tài Nguyên (Resource Links)
 
-* **HuggingFace Hub Adapter (r=16)**: [manhquy/lab21-qwen-r16](https://huggingface.co/manhquy/lab21-qwen-r16)
-* **GitHub Repository**: [day21_2A202600643_NguyenManhQuy](https://github.com/manhquydev/day21_2A202600643_NguyenManhQuy.git)
+* **GitHub Repository**: [Day21lab-2A202600892-NguyenThanhAnhQuan](https://github.com/quannguyenthanhanh357-coder/Day21lab-2A202600892-NguyenThanhAnhQuan.git)
 * **Evaluation Report**: Chi tiết phân tích tại [REPORT.md](file:///D:/project/AI20K/day/day21/Day21-Track3-Finetuning-LLMs-LoRA-QLoRA/REPORT.md)
 * **Project Documentation**:
   * [Overview PDR](file:///D:/project/AI20K/day/day21/Day21-Track3-Finetuning-LLMs-LoRA-QLoRA/docs/project-overview-pdr.md)
@@ -60,7 +59,7 @@ Day21-Track3-Finetuning-LLMs-LoRA-QLoRA/
 │       └── adapter_config.json        ← File cấu hình PEFT
 ├── notebook.ipynb                     ← Notebook nộp bài (đã strip sạch outputs)
 ├── REPORT.md                          ← Báo cáo đánh giá chi tiết
-├── LINKS.md                           ← Liên kết nộp bài (Option B)
+├── LINKS.md                           ← Liên kết nộp bài (GitHub)
 └── requirements.txt                   ← Danh sách thư viện và phiên bản cụ thể
 ```
 

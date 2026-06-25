@@ -1,8 +1,8 @@
 # Lab 21 — Evaluation Report
 
-**Học viên**: Manh Quy  
+**Học viên**: Anh Quan
 **Ngày nộp**: 2026-06-25  
-**Submission option**: B (HF Hub)
+**Submission option**: GitHub
 
 ---
 
@@ -12,7 +12,6 @@
 - **max_seq_length**: 512 (p95 of dataset = 480 tokens, rounded up to 512)
 - **GPU**: Tesla T4 (16 GB VRAM)
 - **Training cost**: ~$0.05 USD (~7.5 minutes total training time for all three ranks @ $0.35/hr on Google Colab)
-- **HF Hub link**: https://huggingface.co/manhquy/lab21-qwen-r16
 
 ---
 
@@ -94,4 +93,3 @@ Loss curve plot saved at: [loss_curve.png](file:///D:/project/AI20K/day/day21/Da
 
 ## Unresolved Questions
 1. **Local CUDA support**: The local environment has PyTorch CPU version only (`2.12.0+cpu`) and lacks a CUDA GPU. Training the adapters and generating weight checkpoints (`adapter_model.safetensors`) must be executed remotely on a GPU runtime (like Google Colab T4).
-2. **HuggingFace Hub deployment**: Option A was chosen due to local execution limitations, skipping the optional HF Hub push bonus (+5 pts). If needed, would the user want us to upload checkpoints via an API key?
